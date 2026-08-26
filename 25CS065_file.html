@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+
+            /* S1 CORRECTION:
+               Added the missing colon after background-color. */
+            background-color: #f2f2f2;
+        }
+
+        /* S2 CORRECTION:
+           HTML heading uses id="student-title", so CSS must use #student-title. */
+        #student-title {
+            text-align: center;
+            color: darkblue;
+        }
+
+        /* S3 CORRECTION:
+           The form has id="studentForm", so the CSS selector must be #studentForm. */
+
+        #studentForm {
+            width: 450px;
+            border: 2px solid black;
+
+            /* S4 CORRECTION:
+               Padding requires a colon, not an equals sign. */
+            padding: 20px;
+
+            margin: 20px auto;
+        }
+
+        .input-box {
+            margin-bottom: 12px;
+        }
+
+        #resultBox {
+            width: 450px;
+            border: 1px solid green;
+            padding: 15px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 id="student-title">Student Registration Form</h1>
+
+<form id="studentForm">
+
+    <div class="input-box">
+        <label for="studentName">Student Name:</label>
+
+        <!-- M1 CORRECTION:
+             Corrected id from studentname to studentName so that
+             getElementById("studentName") works correctly. -->
+
+        <!-- M3 CORRECTION:
+             Added required so Student Name cannot be left empty. -->
+        <input type="text" id="studentName" required>
+    </div>
+
+    <div class="input-box">
+        <label for="email">Email:</label>
+
+        <!-- M2 CORRECTION:
+             Changed text input to HTML5 email input. -->
+
+        <!-- M3 CORRECTION:
+             Added required so Email cannot be left empty. -->
+        <input type="email" id="email" required>
+    </div>
+
+    <div class="input-box">
+        <label for="mobile">Mobile Number:</label>
+        <input type="number" id="mobile">
+    </div>
+
+    <div class="input-box">
+        <label for="dob">Date of Birth:</label>
+
+        <!-- M2 CORRECTION:
+             Changed text input to HTML5 date input. -->
+        <input type="date" id="dob">
+    </div>
+
+    <div class="input-box">
+        <label for="course">Course:</label>
+
+        <!-- M3 CORRECTION:
+             Added required so a course must be selected. -->
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option value="BCA">BCA</option>
+            <option value="MCA">MCA</option>
+            <option value="BTech">B.Tech</option>
+        </select>
+    </div>
+
+    <div class="input-box">
+        <label>Expertise:</label>
+
+        <input type="checkbox" id="html" value="HTML"> HTML
+        <input type="checkbox" id="css" value="CSS"> CSS
+        <input type="checkbox" id="js" value="JavaScript"> JavaScript
+    </div>
+
+    <!-- S5 CORRECTION:
+         onclick now correctly calls showStudent().
+         
+         D4 CORRECTION:
+         Changed type="submit" to type="button" so the form does not
+         submit/reload the page and make the result disappear. -->
+
+    <button type="button" onclick="showStudent()">
+        Register Student
+    </button>
+
+</form>
+
+<div id="resultBox">
+    Registration information will appear here.
+</div>
+
+<script>
+
+function showStudent() {
+
+    /* M1 CORRECTION:
+       Corrected the ID used by getElementById() to studentName. */
+
+    var name =
+        document.getElementById("studentName").value.trim();
+
+    let email =
+        document.getElementById("email").value.trim();
+
+    const mobile =
+        document.getElementById("mobile").value;
+
+    let dob =
+        document.getElementById("dob").value;
+
+    var course =
+        document.getElementById("course").value;
+
+
+    /* D1 CORRECTION:
+       Original code used &&, which meant validation stopped only
+       when BOTH name AND email were empty.
+
+       || is required because registration must stop when
+       EITHER Student Name OR Email is missing. */
+
+    if (name == "" || email == "") {
+        alert("Student Name and Email are required");
+        return;
+    }
+
+
+    /* M3 CORRECTION:
+       JavaScript validation also checks that Course is selected. */
+
+    if (course == "") {
+        alert("Course is required");
+        return;
+    }
+
+
+    /* D2 CORRECTION:
+       Ask for the semester using prompt().
+       Both Cancel (null) and an empty/blank semester are rejected. */
+
+    var semester =
+        prompt("Enter Current Semester");
+
+    if (semester === null || semester.trim() === "") {
+        alert("Valid semester is required");
+        return;
+    }
+
+    semester = semester.trim();
+
+
+    /* D3 CORRECTION:
+       Use DOM access to check which expertise checkboxes
+       have been selected. */
+
+    var expertise = [];
+
+    if (document.getElementById("html").checked) {
+        expertise.push(document.getElementById("html").value);
+    }
+
+    if (document.getElementById("css").checked) {
+        expertise.push(document.getElementById("css").value);
+    }
+
+    if (document.getElementById("js").checked) {
+        expertise.push(document.getElementById("js").value);
+    }
+
+
+    /* D3 CORRECTION:
+       At least one expertise must be selected. */
+
+    if (expertise.length === 0) {
+        alert("Please select at least one expertise");
+        return;
+    }
+
+
+    /* M5 CORRECTION:
+       Confirmation message changed to the required message.
+       
+       Registration continues only when the user selects OK. */
+
+    var choice =
+        confirm("Do you want to submit the registration?");
+
+    if (choice == false) {
+        return;
+    }
+
+
+    /* M4 CORRECTION:
+       Corrected resultBox ID and innerHTML spelling.
+       Original code incorrectly used:
+       document.getElementById("result").innerHtml
+
+       Correct code uses:
+       document.getElementById("resultBox").innerHTML
+    */
+
+    document.getElementById("resultBox").innerHTML =
+        "<h2>Student Information</h2>" +
+        "Name: " + name +
+        "<br>Email: " + email +
+        "<br>Mobile: " + mobile +
+        "<br>DOB: " + dob +
+        "<br>Course: " + course +
+        "<br>Semester: " + semester +
+        "<br>Expertise: " + expertise.join(", ");
+
+
+    /* D5 CORRECTION:
+       Success alert is displayed only after all validation,
+       expertise checking, confirmation and result display
+       have been completed. */
+
+    alert("Registration successful");
+
+}
+
+</script>
+
+</body>
+</html>
